@@ -37,7 +37,7 @@ const CTX = /^(0|false|no|off)$/i.test(process.env.AGENT_EXTENDED_CONTEXT || '')
 
 test('knowledge/Atlas spawn with no model/effort → Opus at xhigh', () => {
   assert.deepEqual(spawnPicks({ kind: 'knowledge' }), {
-    modelId: `claude-opus-5${CTX}`,
+    modelId: `claude-opus-5-6${CTX}`,
     effortLevel: 'xhigh',
   })
 })
@@ -45,8 +45,8 @@ test('knowledge/Atlas spawn with no model/effort → Opus at xhigh', () => {
 test('REGRESSION: the dashboard dev spawn (no model/effort) still resolves Sonnet', () => {
   // The dashboard's own dev-agent dropdown is deliberately NOT part of the Opus
   // default — this is the guard that the scoping held. Both the route fallback…
-  assert.deepEqual(spawnPicks({}), { modelId: `claude-sonnet-5${CTX}`, effortLevel: 'xhigh' })
-  assert.deepEqual(spawnPicks({ kind: 'dev' }), { modelId: `claude-sonnet-5${CTX}`, effortLevel: 'xhigh' })
+  assert.deepEqual(spawnPicks({}), { modelId: `claude-sonnet-5-6${CTX}`, effortLevel: 'xhigh' })
+  assert.deepEqual(spawnPicks({ kind: 'dev' }), { modelId: `claude-sonnet-5-6${CTX}`, effortLevel: 'xhigh' })
   // …and the dropdown's own default, which is what the card actually sends.
   const list = fs.readFileSync(new URL('../../web/src/components/cards/AgentList.tsx', import.meta.url), 'utf8')
   assert.match(list, /const \[model, setModel\] = useState\('sonnet'\)/)
@@ -56,7 +56,7 @@ test('MCP spawn_agent (dev) with no model/effort → Opus at high', () => {
   const body = spawnBody({ task: 'fix the thing', repo: 'demo-repo' })
   assert.equal(body.model, 'opus') // passed EXPLICITLY, not left to the route
   assert.equal(body.effort, 'high')
-  assert.deepEqual(spawnPicks(body), { modelId: `claude-opus-5${CTX}`, effortLevel: 'high' })
+  assert.deepEqual(spawnPicks(body), { modelId: `claude-opus-5-6${CTX}`, effortLevel: 'high' })
 })
 
 test('MCP spawn_agent (knowledge) sends no model/effort — it inherits the route default', () => {
@@ -64,16 +64,16 @@ test('MCP spawn_agent (knowledge) sends no model/effort — it inherits the rout
   assert.equal(body.model, undefined)
   assert.equal(body.effort, undefined)
   assert.equal(body.vault, 'atlas')
-  assert.deepEqual(spawnPicks(body), { modelId: `claude-opus-5${CTX}`, effortLevel: 'xhigh' })
+  assert.deepEqual(spawnPicks(body), { modelId: `claude-opus-5-6${CTX}`, effortLevel: 'xhigh' })
 })
 
 test('explicit picks still override in every path', () => {
-  assert.equal(spawnPicks({ model: 'sonnet', kind: 'knowledge' }).modelId, `claude-sonnet-5${CTX}`)
+  assert.equal(spawnPicks({ model: 'sonnet', kind: 'knowledge' }).modelId, `claude-sonnet-5-6${CTX}`)
   assert.equal(spawnPicks({ model: 'fable', kind: 'knowledge' }).modelId, `claude-fable-5-2${CTX}`)
   assert.equal(spawnPicks({ model: 'fable' }).modelId, `claude-fable-5-2${CTX}`)
   assert.equal(spawnPicks({ effort: 'max', kind: 'knowledge' }).effortLevel, 'max')
   // …and through the MCP tool, for a dev agent and a knowledge agent alike.
-  assert.equal(spawnPicks(spawnBody({ task: 't', repo: 'demo-repo', model: 'sonnet', effort: 'max' })).modelId, `claude-sonnet-5${CTX}`)
+  assert.equal(spawnPicks(spawnBody({ task: 't', repo: 'demo-repo', model: 'sonnet', effort: 'max' })).modelId, `claude-sonnet-5-6${CTX}`)
   assert.equal(spawnPicks(spawnBody({ task: 't', repo: 'demo-repo', model: 'sonnet', effort: 'max' })).effortLevel, 'max')
   assert.equal(spawnPicks(spawnBody({ task: 't', kind: 'knowledge', model: 'fable' })).modelId, `claude-fable-5-2${CTX}`)
 })
@@ -89,8 +89,8 @@ test('AGENT_EXTENDED_CONTEXT=0 is the [1m] kill-switch — on every model', asyn
   // The suffix is frozen at module init, so re-import with a cache-busting query
   // to get a fresh instance under the flag (its own imports stay cached).
   const off = await import('../src/agent-routes.mjs?extended-context=off')
-  assert.equal(off.spawnPicks({ kind: 'knowledge' }).modelId, 'claude-opus-5')
-  assert.equal(off.spawnPicks({}).modelId, 'claude-sonnet-5')
+  assert.equal(off.spawnPicks({ kind: 'knowledge' }).modelId, 'claude-opus-5-6')
+  assert.equal(off.spawnPicks({}).modelId, 'claude-sonnet-5-6')
   assert.equal(off.spawnPicks({ model: 'fable' }).modelId, 'claude-fable-5-2')
   if (prev === undefined) delete process.env.AGENT_EXTENDED_CONTEXT
   else process.env.AGENT_EXTENDED_CONTEXT = prev

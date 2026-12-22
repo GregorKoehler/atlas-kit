@@ -19,7 +19,7 @@
  *   3. TIER MAPPING. The opus/sonnet picker keeps working: with a profile the
  *      TIER ALIAS is what `--model` gets, so the profile's
  *      ANTHROPIC_DEFAULT_<TIER>_MODEL is what resolves it. Handing Claude Code
- *      the resolved `claude-sonnet-5[1m]` instead would ask the gateway for
+ *      the resolved `claude-sonnet-5-6[1m]` instead would ask the gateway for
  *      Anthropic's own Sonnet — served, and billed, as if nothing were wrong.
  *   4. REFUSAL, NOT SILENT FALLBACK. Every combination the kit cannot honour
  *      (unknown profile, unmappable tier, a bridge repo) is a 400 — because
@@ -182,12 +182,12 @@ test('ZERO-PROFILE INVARIANT: no provider ⇒ the launch line is what it always 
   assert.equal(exports, '') // nothing to write, so no env file exists at all
   assert.equal(claudeEnv, '-u ANTHROPIC_API_KEY ') // the literal the templates used to hardcode
   for (const [name, tmpl] of PROFILED_TEMPLATES) {
-    const line = launchCommand(tmpl, { model: 'claude-sonnet-5[1m]', effort: 'xhigh', sid: 'abc', atlasSession: 'kb-atlas-x' })
+    const line = launchCommand(tmpl, { model: 'claude-sonnet-5-6[1m]', effort: 'xhigh', sid: 'abc', atlasSession: 'kb-atlas-x' })
     // …then the claude binary (an absolute shell-quoted path, or the bare word
     // when it did not resolve — CI runners have no `claude` installed), and the
     // native-messaging `--settings` (native-msg-policy.mjs) right after it.
     assert.match(line, /^IS_SANDBOX=1 (ATLAS_SESSION='[^']*' )?env -u ANTHROPIC_API_KEY \S+ (--settings '[^']*' )?--model /, `${name} lost the subscription-auth guarantee`)
-    assert.match(line, /--model 'claude-sonnet-5\[1m\]' --effort 'xhigh'/, name)
+    assert.match(line, /--model 'claude-sonnet-5-6\[1m\]' --effort 'xhigh'/, name)
   }
 })
 
@@ -324,7 +324,7 @@ test('the knowledge model default is a MAPPABLE tier under a profile', () => {
   // A chat defaults to Opus where a dev agent defaults to Sonnet; with a profile
   // both must come out as the TIER ALIAS, or the gateway is asked for (and bills)
   // Anthropic's own model.
-  assert.equal(spawnPicks({ kind: 'knowledge' }).modelId, `claude-opus-5${CTX}`)
+  assert.equal(spawnPicks({ kind: 'knowledge' }).modelId, `claude-opus-5-6${CTX}`)
   assert.equal(spawnPicks({ kind: 'knowledge', provider: 'deepseek-openrouter' }).modelId, 'opus')
   assert.equal(spawnPicks({ kind: 'knowledge', model: 'sonnet', provider: 'deepseek-openrouter' }).modelId, 'sonnet')
 })
@@ -401,8 +401,8 @@ test('the session record + audit line carry the profile NAME only', async () => 
 
 test('the opus/sonnet picker is unchanged — with a profile it names the TIER', () => {
   // Without a profile: the resolved Anthropic model ID, exactly as before.
-  assert.deepEqual(spawnPicks({ model: 'sonnet' }), { modelId: `claude-sonnet-5${CTX}`, effortLevel: 'xhigh' })
-  assert.deepEqual(spawnPicks({ model: 'opus', effort: 'high' }), { modelId: `claude-opus-5${CTX}`, effortLevel: 'high' })
+  assert.deepEqual(spawnPicks({ model: 'sonnet' }), { modelId: `claude-sonnet-5-6${CTX}`, effortLevel: 'xhigh' })
+  assert.deepEqual(spawnPicks({ model: 'opus', effort: 'high' }), { modelId: `claude-opus-5-6${CTX}`, effortLevel: 'high' })
   // With one: the tier alias, which is what ANTHROPIC_DEFAULT_<TIER>_MODEL maps.
   const p = 'deepseek-openrouter'
   assert.deepEqual(spawnPicks({ model: 'sonnet', provider: p }), { modelId: 'sonnet', effortLevel: 'xhigh' })

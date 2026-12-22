@@ -36,11 +36,11 @@ export const feedsFile = () => str('ATLAS_NEWS_FEEDS_FILE', path.join(ADDON_DIR,
 export const stateFile = () => str('ATLAS_NEWS_STATE_FILE', path.join(stateDir(), 'news-ingest.json'))
 
 /** The model that writes the per-item summary. Empty key → subscription auth. */
-export const model = () => str('ATLAS_NEWS_MODEL', 'claude-sonnet-5')
+export const model = () => str('ATLAS_NEWS_MODEL', 'claude-sonnet-5-6')
 
-/* An explicit thinking bound, per the kit's claude -p convention: Sonnet 5 runs
- * adaptive thinking when `--effort` is omitted, which is the wrong default for a
- * headless one-shot. `ATLAS_NEWS_EFFORT=` (empty) is a deliberate opt-out and
+/* An explicit thinking bound, per the kit's claude -p convention: Sonnet 5.6 falls
+ * back to effort `medium` when `--effort` is omitted, which is the wrong default
+ * for a headless one-shot. `ATLAS_NEWS_EFFORT=` (empty) is a deliberate opt-out and
  * omits the flag entirely — hence `??`, not `||`. */
 export const effort = () => process.env.ATLAS_NEWS_EFFORT ?? 'low'
 

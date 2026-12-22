@@ -383,8 +383,8 @@ const EXTENDED_CONTEXT = !/^(0|false|no|off)$/i.test(process.env.AGENT_EXTENDED_
 const CTX = EXTENDED_CONTEXT ? '[1m]' : ''
 const AGENT_MODELS = {
   fable: `claude-fable-5-2${CTX}`,
-  opus: `claude-opus-5${CTX}`,
-  sonnet: `claude-sonnet-5${CTX}`,
+  opus: `claude-opus-5-6${CTX}`,
+  sonnet: `claude-sonnet-5-6${CTX}`,
 }
 const AGENT_EFFORTS = new Set(['high', 'xhigh', 'max'])
 
@@ -402,7 +402,7 @@ export function spawnPicks({ model, effort, kind, provider } = {}) {
     // With a PROVIDER PROFILE the TIER ALIAS is what `--model` gets, not the
     // resolved Anthropic ID. The profile's `ANTHROPIC_DEFAULT_<TIER>_MODEL` is
     // what maps the tier to the backend's own model, and Claude Code consults it
-    // only for an alias — hand it `claude-sonnet-5[1m]` and it sends THAT model
+    // only for an alias — hand it `claude-sonnet-5-6[1m]` and it sends THAT model
     // name to the gateway, i.e. asks a DeepSeek profile for Anthropic's Sonnet
     // (which OpenRouter would happily serve, and bill). The picker is unchanged
     // either way: it still chooses the TIER, which is all it ever meant.

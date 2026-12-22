@@ -83,7 +83,7 @@ ATLAS_ADDONS=news-ingest
 # The caps are the cost control — every NEW item is one \`claude -p\` call.
 # ATLAS_NEWS_MAX_ITEMS=12        # per sweep, across all feeds
 # ATLAS_NEWS_MAX_PER_FEED=5      # so one busy feed cannot eat the run
-# ATLAS_NEWS_MODEL=claude-sonnet-5
+# ATLAS_NEWS_MODEL=claude-sonnet-5-6
 # ATLAS_NEWS_VAULT=atlas         # which vault the pages land in
 EOF
   chmod 600 "$SAMPLE" 2>/dev/null || true
