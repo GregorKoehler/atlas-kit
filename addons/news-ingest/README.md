@@ -82,7 +82,7 @@ restart (only enabling the addon itself is a restart).
 ATLAS_ADDONS=news-ingest                 # enable the addon
 # ATLAS_NEWS_MAX_ITEMS=12                # per sweep, across all feeds — the spend bound
 # ATLAS_NEWS_MAX_PER_FEED=5              # so one busy feed cannot eat the run
-# ATLAS_NEWS_MODEL=claude-sonnet-5       # the model that writes the summaries
+# ATLAS_NEWS_MODEL=claude-sonnet-5-6       # the model that writes the summaries
 # ATLAS_NEWS_EFFORT=low                  # thinking bound; empty string omits the flag
 # ATLAS_NEWS_VAULT=atlas                 # which vault the pages land in (default: the default)
 # ATLAS_NEWS_DIGEST_PAGE=Wiki/News-Digest.md

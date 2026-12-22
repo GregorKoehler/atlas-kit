@@ -455,7 +455,7 @@ export function useNow(active: boolean): number {
   return now
 }
 
-// The session carries the resolved model ID (`claude-opus-5[1m]`); show just
+// The session carries the resolved model ID (`claude-opus-5-6[1m]`); show just
 // the family name the spawn picker used. Unknown IDs fall back to the raw value.
 export function modelLabel(model: string): string {
   const m = model.toLowerCase()

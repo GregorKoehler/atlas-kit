@@ -346,7 +346,7 @@ of starting the agent on the backend the operator was moving off. With no profil
 `-u ANTHROPIC_API_KEY ` the templates used to hardcode and the line is byte-identical to
 one from a kit without the feature. With a profile the model picker passes the TIER ALIAS
 (`opus`/`sonnet`) rather than the resolved Anthropic ID, so the profile's
-`ANTHROPIC_DEFAULT_<TIER>_MODEL` is what maps it — passing `claude-sonnet-5[1m]` would ask
+`ANTHROPIC_DEFAULT_<TIER>_MODEL` is what maps it — passing `claude-sonnet-5-6[1m]` would ask
 the gateway for Anthropic's Sonnet. The five launch templates that a spawn or a revive can
 carry a profile into all hold the `{claudeEnv}` slot (dev launch/resume, knowledge, Atlas
 orchestrator launch/resume); the **paired Atlas worker** is the one that does not — it

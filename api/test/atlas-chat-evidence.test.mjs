@@ -153,7 +153,7 @@ test('a FULL-SIZE chat launch command stays under the tmux command limit', () =>
   })
   assert.ok(prompt.length > 40000, 'the fixture must actually be oversized')
   for (const vaultKey of ['atlas', 'work']) {
-    const launch = knowledgeLaunch({ id: 'kb-huge', sid: 'sid-1', vaultKey, model: 'claude-opus-5[1m]', effort: 'xhigh', prompt })
+    const launch = knowledgeLaunch({ id: 'kb-huge', sid: 'sid-1', vaultKey, model: 'claude-opus-5-6[1m]', effort: 'xhigh', prompt })
     assert.ok(
       Buffer.byteLength(launch) < TMUX_MAX_COMMAND_BYTES,
       `launch command is ${Buffer.byteLength(launch)} B — tmux rejects at ${TMUX_MAX_COMMAND_BYTES} B ("command too long")`,

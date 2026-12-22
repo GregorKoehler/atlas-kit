@@ -150,7 +150,7 @@ const promptFileFor = (id) => path.posix.join(PROMPT_DIR, `${String(id).replace(
 const FEATURES = ['prompt-file']
 // Fallback only — the proxy normally supplies the resolved model. Defaults to the
 // 1M Opus variant to match the proxy's default.
-const DEFAULT_MODEL = 'claude-opus-4-8[1m]'
+const DEFAULT_MODEL = 'claude-opus-5-6[1m]'
 const DEFAULT_EFFORT = 'xhigh'
 const EXEC_TIMEOUT_MS = Number(process.env.BRIDGE_EXEC_TIMEOUT_MS || 15000)
 // Detector window: the bottom rows of the pane the busy/menu scans look at

@@ -103,7 +103,7 @@ cross-provider fallback either.
 
 The spawn form's model dropdown picks a **tier**, not a model — that is all it
 ever meant. Without a profile the kit resolves the tier to Anthropic's model ID
-(`sonnet` → `claude-sonnet-5[1m]`) and passes that to `claude --model`.
+(`sonnet` → `claude-sonnet-5-6[1m]`) and passes that to `claude --model`.
 
 **With a profile, the tier alias itself is passed instead**, and the profile's
 `ANTHROPIC_DEFAULT_<TIER>_MODEL` is what maps it to the backend's model:
@@ -114,7 +114,7 @@ dropdown "Sonnet" → --model sonnet → ANTHROPIC_DEFAULT_SONNET_MODEL →  dee
 ```
 
 This matters more than it looks: hand Claude Code the resolved
-`claude-sonnet-5[1m]` and it sends **that** model name to the gateway — i.e.
+`claude-sonnet-5-6[1m]` and it sends **that** model name to the gateway — i.e.
 asks your DeepSeek profile for Anthropic's own Sonnet, which OpenRouter will
 happily serve and bill. The kit does not let that happen.
 

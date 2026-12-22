@@ -112,7 +112,7 @@ $([ -n "$bin" ] && [ "$bin" = "$BIN_DIR/yt-dlp" ] && echo "ATLAS_IG_YTDLP=$bin" 
 # ATLAS_IG_COOKIES_FILE=$STATE_DIR/instagram-cookies.txt
 # ATLAS_IG_COOKIES_BROWSER=firefox
 
-# ATLAS_IG_MODEL=claude-sonnet-5
+# ATLAS_IG_MODEL=claude-sonnet-5-6
 EOF
   chmod 600 "$SAMPLE" 2>/dev/null || true
   log "config stub → $SAMPLE"

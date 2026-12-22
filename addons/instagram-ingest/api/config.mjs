@@ -41,10 +41,10 @@ export const cookieConfig = () => ({
 })
 
 /** The vision model that reads the caption + stills. Empty key → subscription auth. */
-export const model = () => str('ATLAS_IG_MODEL', 'claude-sonnet-5')
+export const model = () => str('ATLAS_IG_MODEL', 'claude-sonnet-5-6')
 
-/* An explicit thinking bound, per the kit's claude -p convention: Sonnet 5 runs
- * adaptive thinking when `--effort` is omitted, which is the wrong default for a
+/* An explicit thinking bound, per the kit's claude -p convention: Sonnet 5.6 falls back
+ * to effort `medium` when `--effort` is omitted, which is the wrong default for a
  * headless one-shot. `ATLAS_IG_EFFORT=` (empty) is a deliberate opt-out and omits
  * the flag entirely — hence `??`, not `||`. */
 export const effort = () => process.env.ATLAS_IG_EFFORT ?? 'low'

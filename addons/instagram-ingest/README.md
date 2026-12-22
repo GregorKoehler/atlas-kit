@@ -107,7 +107,7 @@ If both are set, the **file wins** and the ingest says so in its warnings.
 ATLAS_ADDONS=instagram-ingest             # enable the addon
 ATLAS_IG_COOKIES_FILE=/…/cookies.txt      # …or ATLAS_IG_COOKIES_BROWSER=firefox
 # ATLAS_IG_YTDLP=/root/.atlas-kit/bin/yt-dlp   # only if yt-dlp is off the service PATH
-# ATLAS_IG_MODEL=claude-sonnet-5          # the vision model that reads caption + stills
+# ATLAS_IG_MODEL=claude-sonnet-5-6          # the vision model that reads caption + stills
 # ATLAS_IG_EFFORT=low                     # thinking bound; empty string omits the flag
 # ATLAS_IG_VAULT=atlas                    # which vault the page lands in (default: the default)
 # ATLAS_IG_MAX_IMAGES=6                   # per post; the vault is git, blobs are permanent

@@ -1093,7 +1093,7 @@ export interface AgentSession {
   contextTokens?: number
   contextWindow?: number
   /** Spawn-time picks: the resolved Claude Code model ID (e.g.
-   * `claude-opus-5[1m]`) and effort level (`high`/`xhigh`/`max`). Shown as a
+   * `claude-opus-5-6[1m]`) and effort level (`high`/`xhigh`/`max`). Shown as a
    * small label by the context meter. Absent on sessions spawned before the
    * field landed. */
   model?: string

@@ -160,7 +160,7 @@ const EXTENDED_CONTEXT = !/^(0|false|no|off)$/i.test(process.env.AGENT_EXTENDED_
 // one. Mirrors the proxy's dev default (spawnPicks in agent-routes.mjs) so the two
 // paths agree — Sonnet: fast, capable, a fraction of Opus's limit weight. Pick
 // Opus/Fable explicitly for hard tasks.
-const DEFAULT_MODEL = `claude-sonnet-5${EXTENDED_CONTEXT ? '[1m]' : ''}`
+const DEFAULT_MODEL = `claude-sonnet-5-6${EXTENDED_CONTEXT ? '[1m]' : ''}`
 const DEFAULT_EFFORT = 'xhigh'
 const EXEC_TIMEOUT_MS = Number(process.env.AGENT_LOCAL_EXEC_TIMEOUT_MS || 15000)
 // Detector window: the bottom rows of the pane the busy/menu scans look at
